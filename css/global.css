@@ -1,0 +1,13 @@
+/* ===== Global Styles ===== */
+:root{--primary:#7C3AED;--accent:#A78BFA;--bg:#FAF9FF;--surface:#FFF;--text:#191625;--muted:#676374;--line:#E9E6F4;--soft:#F1ECFE;--link:#6D28D9;color-scheme:light}
+:root[data-theme=dark]{--bg:#111019;--surface:#1A1825;--text:#F3F1FA;--muted:#A9A4BA;--line:#2D2A3D;--soft:#2A2140;--link:#BBA4FC;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.025em}h2{font-size:19px;margin-bottom:14px}h3{font-size:16px}
+p{color:var(--muted)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+main{flex:1;padding:32px 0 56px}main:focus{outline:0}
+section{margin-top:40px}
+[hidden]{display:none!important}
