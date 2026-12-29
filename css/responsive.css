@@ -1,0 +1,11 @@
+/* ===== Responsive ===== */
+@media(min-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:599px){
+#menu{display:grid}
+nav{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 20px}
+nav.open-menu{display:flex}
+nav a{padding:12px 0}
+}
+@media(min-width:600px) and (max-width:700px){nav a{padding:0 6px;font-size:13px}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

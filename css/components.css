@@ -1,0 +1,58 @@
+/* ===== Components ===== */
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+nav{display:flex;gap:4px;align-self:stretch}
+nav a{display:flex;align-items:center;padding:0 12px;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--link);border-color:var(--primary)}
+.actions{display:flex;gap:4px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;border-radius:10px;cursor:pointer}
+.icon-btn:hover,.icon-btn[aria-current]{background:var(--soft);color:var(--link)}
+#menu{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--accent)}
+.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.lead{margin:8px 0 20px;max-width:60ch}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:20px}
+.search:focus-within{border-color:var(--primary)}
+.search input{flex:1;min-width:0;border:0;background:none;padding:12px 0;outline:0;font-size:16px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px #1916250a;min-width:0}
+a.card{display:flex;flex-direction:column;gap:6px;transition:transform .18s,border-color .18s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ico{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--link);display:grid;place-items:center;margin-bottom:6px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;font-size:13px;font-weight:600}
+.badge{background:var(--soft);color:var(--link);padding:2px 10px;border-radius:20px;font-size:12px}
+.open{color:var(--link)}
+.soon{border-style:dashed;box-shadow:none;background:none}
+.empty{text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:14px}
+.empty svg{color:var(--accent);width:32px;height:32px}.empty .btn{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.list{display:grid;gap:10px;margin:18px 0}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px}.row .ico{margin:0;flex:none}.row small{color:var(--muted);display:block}
+.narrow{max-width:640px}.stack{display:grid;gap:14px}
+dialog{margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:22px;width:min(360px,calc(100% - 32px))}
+dialog::backdrop{background:#0007}
+dialog div{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+
+
+
+/* ===== Click Animations ===== */
+.btn,.chip,.icon-btn,a.card,nav a,.logo{transition:transform .18s ease,background-color .18s,border-color .18s,color .18s;-webkit-tap-highlight-color:transparent}
+.btn:active,.chip:active,.logo:active,nav a:active{transform:scale(.95)}
+.icon-btn:active{transform:scale(.88)}
+a.card:active{transform:scale(.97);border-color:var(--primary)}
+body,header,.card,.search{transition-property:background-color,border-color,color,transform;transition-duration:.2s}
+nav.open-menu{animation:drop .2s ease}
+dialog[open]{animation:pop .2s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+
+/* ===== Aplikasi mandiri ===== */
+.tool-frame-wrap{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tool-frame{display:block;width:100%;height:900px;border:0;background:#fff}
+@media(max-width:599px){.tool-frame{height:1050px}}
