@@ -1,0 +1,1 @@
+Tempat ikon SVG lokal.
