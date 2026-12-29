@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konverter Base64</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>🔄 File ↔ Base64</h1>
+  <p class="subtitle">Konversi dua arah langsung di browser — tanpa server</p>
+
+  <!-- ===== Tabs ===== -->
+  <div class="tabs">
+    <button class="tab active" data-tab="fileToB64">📁 File → Base64</button>
+    <button class="tab" data-tab="b64ToImg">🖼️ Base64 → Gambar</button>
+  </div>
+
+  <!-- ============ TAB 1: File → Base64 ============ -->
+  <div class="panel active" id="fileToB64">
+    <div class="drop-zone" id="dropZone">
+      <p>📥 Pilih sumber file kamu</p>
+      <div class="pick-buttons">
+        <button type="button" class="pick-btn" id="pickFileBtn">📁 Pilih File</button>
+        <button type="button" class="pick-btn camera" id="pickCameraBtn">📷 Ambil Foto</button>
+      </div>
+      <small>💡 Di HP: Pilih File → galeri / file manager · Ambil Foto → kamera</small>
+
+      <!-- Input reguler (galeri, file manager, folder) -->
+      <input type="file" id="fileInput">
+      <!-- Input kamera (langsung buka kamera belakang di HP) -->
+      <input type="file" id="cameraInput" accept="image/*" capture="environment">
+    </div>
+
+    <div class="info" id="info">
+      <div class="file-info" id="fileInfo"></div>
+
+      <div class="filename-row">
+        <label for="filenameInput">💾 Nama file:</label>
+        <div class="filename-input-wrap">
+          <input type="text" id="filenameInput" placeholder="nama-file" autocomplete="off">
+          <span class="ext" id="extLabel">.txt</span>
+        </div>
+      </div>
+
+      <textarea id="output" readonly placeholder="Hasil Base64 akan muncul di sini..."></textarea>
+
+      <div class="buttons">
+        <button class="btn secondary" id="copyBtn">📋 Copy</button>
+        <button class="btn" id="downloadBtn">💾 Download</button>
+        <button class="btn danger" id="resetBtn">🔄 Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 2: Base64 → Gambar ============ -->
+  <div class="panel" id="b64ToImg">
+    <!-- BONUS: Muat gambar langsung dari HP -->
+    <div class="alt-input">
+      <span>📷 Atau muat gambar dari HP:</span>
+      <button type="button" id="loadImgBtn">📁 Pilih Gambar</button>
+      <input type="file" id="imgFileInput" accept="image/*">
+    </div>
+
+    <textarea id="b64Input" placeholder="Tempel (paste) string Base64 di sini...
+Boleh dengan prefix: data:image/png;base64,iVBORw0KG...
+atau tanpa prefix: iVBORw0KGgoAAAANSUhEUg..."></textarea>
+
+    <div class="buttons">
+      <button class="btn" id="convertImgBtn">🖼️ Konversi ke Gambar</button>
+      <button class="btn danger" id="clearImgBtn">🧹 Bersihkan</button>
+    </div>
+
+    <div class="error-msg" id="imgError"></div>
+
+    <div class="preview-box" id="previewBox">
+      <img id="previewImg" alt="Preview">
+      <div class="preview-info" id="previewInfo"></div>
+
+      <div class="filename-row" style="margin-top:14px;">
+        <label for="imgFilenameInput">💾 Nama file:</label>
+        <div class="filename-input-wrap">
+          <input type="text" id="imgFilenameInput" placeholder="gambar" autocomplete="off">
+          <span class="ext" id="imgExtLabel">.png</span>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn secondary" id="downloadImgBtn">💾 Download Gambar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
