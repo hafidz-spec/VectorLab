@@ -37,7 +37,7 @@ function am2svg(src, Parser){
  function tf(e){const t=kid(e,'transform');const [x,y]=nums(val(t,'location','0,0')),[px,py]=nums(val(t,'pivot','0,0')),[sx,sy]=nums(val(t,'scale','1,1')),r=+val(t,'rotation','0');
   return `translate(${x+px} ${y+py}) rotate(${r}) scale(${sx} ${sy}) translate(${-px} ${-py})`}
  function walk(scene,k=1){let out='';for(const e of kids(scene)){
-  const n=e.nodeName;if(n!=='shape'){if(n!=='bookmark')skip.add(n==='text'?'teks (dilewati)':n==='embedScene'?'objek tertanam (dilewati)':n==='image'?'foto/gambar (dilewati)':'elemen '+n+' (dilewati)');continue}
+  const n=e.nodeName;if(!['shape','text','embedScene'].includes(n)){if(n!=='bookmark')skip.add('elemen '+n);continue}
   if(e.getAttribute('hidden')==='true')continue;
   const bl=e.getAttribute('blending');if(bl&&bl!=='exclude'&&bl!=='mask')skip.add('mode blending '+bl);
   kids(e).filter(c=>c.nodeName==='effect').forEach(c=>skip.add('efek '+c.getAttribute('id').split('.').pop()));
@@ -77,6 +77,7 @@ function am2svg(src, Parser){
  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n${body}</svg>\n`,skip:[...skip],W,H};
 }
 
+const f=document.getElementById('f'),m=document.getElementById('m'),v=document.getElementById('v'),d=document.getElementById('d');
 f.onchange=async()=>{const x=f.files[0];if(!x)return;d.hidden=true;v.innerHTML='';
 try{const r=am2svg(await x.text(),DOMParser);const u=URL.createObjectURL(new Blob([r.svg],{type:'image/svg+xml'}));
 const i=new Image();i.src=u;i.alt='Pratinjau SVG';v.append(i);d.href=u;d.download=x.name.replace(/\.xml$/i,'')+'.svg';d.hidden=false;
