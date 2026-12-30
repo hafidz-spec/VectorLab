@@ -1,3 +1,0 @@
-:root{color-scheme:light dark;--b:#f3f6f8;--t:#14222c;--a:#0170aa}@media(prefers-color-scheme:dark){:root{--b:#101a21;--t:#e8f0f5;--a:#3fb4ee}}body{margin:0 auto;max-width:560px;padding:20px;font:16px system-ui,sans-serif;background:var(--b);color:var(--t)}label{display:block;border:2px dashed var(--a);padding:24px;text-align:center}#v{margin:16px 0;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0/20px 20px}#v img{display:block;width:100%}a{display:inline-block;padding:12px 18px;background:var(--a);color:var(--b);text-decoration:none}
-
-#v{overflow:auto;border-radius:10px}#m{line-height:1.5}
