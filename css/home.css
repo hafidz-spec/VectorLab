@@ -1,0 +1,222 @@
+/* ===== Beranda, pop-up detail, footer sosial ===== */
+    /* =====================================================================
+       5. BERANDA TOOL DASHBOARD (SCOPED KE html[data-home="true"] / .home-dash)
+       ===================================================================== */
+    html[data-home="true"] main.wrap {
+      padding-top: 0;
+      padding-bottom: 36px;
+    }
+
+    .home-dash {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Kolom pencarian tepat di bawah header */
+    .home-dash .home-search {
+      height: 46px;
+      margin: 0;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    :root[data-theme="dark"] .home-dash .home-search {
+      background: #171525;
+      border-color: #2F2A46;
+    }
+    .home-dash .home-search svg {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .home-dash .home-search:focus-within {
+      border-color: #7C3AED;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+    .home-dash .home-search:focus-within svg {
+      color: var(--primary);
+    }
+    .home-dash .home-search input {
+      padding: 0;
+      height: 100%;
+      font-size: 14.5px;
+    }
+
+    /* Filter kategori */
+    .home-cats {
+      margin: 0;
+      gap: 8px;
+    }
+    .home-cats .chip {
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+    }
+    :root[data-theme="dark"] .home-cats .chip {
+      background: #1A172A;
+      border-color: #2F2A46;
+    }
+    .home-cats .chip:hover:not([aria-pressed="true"]) {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .home-cats .chip[aria-pressed="true"] {
+      background: #7C3AED;
+      border-color: #7C3AED;
+      color: #FFFFFF;
+    }
+    .home-cats .chip:active { transform: scale(.96); }
+
+    /* Grid kartu aplikasi ala MiniTool */
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .home-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid #E9E6F4;
+      border-radius: 14px;
+      padding: 18px 12px 16px;
+      min-width: 0;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root[data-theme="dark"] .home-tile {
+      background: #211D33;
+      border-color: #322B4B;
+    }
+    .home-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 10px 24px -10px rgba(124, 58, 237, 0.42);
+    }
+    .home-tile:active {
+      transform: scale(.96);
+    }
+
+    .home-tile-ico {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+      transition: transform .18s ease;
+    }
+    .home-tile:hover .home-tile-ico {
+      transform: scale(1.06);
+    }
+    .home-tile-ico svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Aksen warna kotak ikon berdasarkan kategori */
+    .home-tile-ico[data-cat="Alat SVG"] {
+      background: #F1ECFE;
+      color: #7C3AED;
+    }
+    :root[data-theme="dark"] .home-tile-ico[data-cat="Alat SVG"] {
+      background: rgba(124, 58, 237, 0.2);
+      color: #C4B5FD;
+    }
+    .home-tile-ico[data-cat="Konverter"] {
+      background: #EEF2FF;
+      color: #4F46E5;
+    }
+    :root[data-theme="dark"] .home-tile-ico[data-cat="Konverter"] {
+      background: rgba(79, 70, 229, 0.22);
+      color: #A5B4FC;
+    }
+
+    .home-tile-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .home-tile-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Pop-up detail aplikasi */
+    .detail {
+      margin: auto;
+      width: min(360px, calc(100% - 32px));
+      padding: 24px 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+    }
+    .detail::backdrop { background: rgba(10, 8, 20, .6); }
+    .detail .home-tile-ico { margin: 0 auto 12px; }
+    .detail p { margin: 6px 0 12px; }
+    .detail-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .detail-actions .btn { flex: 1; justify-content: center; }
+
+    .footer-socials {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color .16s ease, background-color .16s ease, transform .14s ease;
+    }
+    .social-btn:hover {
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--link);
+    }
+    .social-btn:active { transform: scale(.96); }
+    .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* Tampilan Footer khusus Beranda */
+    html[data-home="true"] .footer-version { display: none; }
+    html[data-home="true"] .footer-socials { display: inline-flex; }
+
+
+    @media (max-width: 599px) { html[data-home="true"] .wrap { padding-left: 14px; padding-right: 14px; } }
+    @media (min-width: 600px) {
+      .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .home-tile { padding: 20px 14px 18px; }
+      .home-tile-ico { width: 52px; height: 52px; }
+    }
+    @media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+:root[data-theme="dark"] .home-cats .chip[aria-pressed="true"] { background: #7C3AED; border-color: #7C3AED; color: #fff; }
