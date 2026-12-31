@@ -54,5 +54,5 @@ dialog[open]{animation:pop .2s ease}
 
 /* ===== Aplikasi mandiri ===== */
 .tool-frame-wrap{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.tool-frame{display:block;width:100%;height:900px;border:0;background:#fff}
-@media(max-width:599px){.tool-frame{height:1050px}}
+.tool-frame{display:block;width:100%;height:760px;border:0;background:transparent}
+.app-page>.tool-title{font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.02em}.app-page>.tool-description{font-size:16px;line-height:1.55;margin:6px 0 16px}@media(max-width:599px){.tool-frame{height:760px}.app-page>.tool-title{font-size:26px}.app-page>.tool-description{font-size:15px}}
