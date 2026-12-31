@@ -45,3 +45,6 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .sound-preview{margin:12px 0 4px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}.sound-preview .label{margin:0 0 7px}.sound-preview audio{display:block;width:100%;height:38px;max-width:100%}
 
 @media(min-width:561px){.url-entry{display:flex;flex-direction:row;align-items:stretch}.url-entry #urlInput{flex:1 1 auto;width:0;min-width:0}.url-entry #pasteBtn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:fit-content!important;min-width:0;padding-left:16px;padding-right:16px}}
+
+/* Paste button is intentionally independent from the full-width secondary buttons. */
+.url-entry #pasteBtn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:max-content;padding:0 16px;margin:0;border:1px solid var(--line);background:transparent;color:var(--text);align-self:stretch}
