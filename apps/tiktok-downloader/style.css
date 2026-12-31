@@ -35,3 +35,5 @@ button:disabled{opacity:.48;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .primary.loading{display:flex;align-items:center;justify-content:center;gap:9px;opacity:.85}.spinner{width:15px;height:15px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .paste-btn{min-height:44px;padding:0 16px;white-space:nowrap;margin:0}.input-row .primary{white-space:nowrap}@media(max-width:560px){.input-row .paste-btn{width:100%}}
+
+.photo-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 9px;background:var(--surface2);border-top:1px solid var(--line);color:var(--text);font-size:12px}.photo-nav button{width:34px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--primary);font-size:24px;line-height:1;border-radius:8px}.photo-nav span{font-weight:650;color:var(--muted)}.preview{position:relative;display:flex;flex-direction:column}.preview img{min-height:0;flex:1;object-fit:contain;background:var(--surface2)}
