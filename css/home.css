@@ -220,3 +220,12 @@
     }
     @media (min-width: 1024px) { .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
 :root[data-theme="dark"] .home-cats .chip[aria-pressed="true"] { background: #7C3AED; border-color: #7C3AED; color: #fff; }
+
+    .home-tile-ico[data-cat="Media"] {
+      background: #FCEBFA;
+      color: #C026D3;
+    }
+    :root[data-theme="dark"] .home-tile-ico[data-cat="Media"] {
+      background: rgba(192, 38, 211, 0.2);
+      color: #E879F9;
+    }
